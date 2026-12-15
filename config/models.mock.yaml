@@ -1,0 +1,29 @@
+# OFFLINE rehearsal models. No key, no network, no cost.
+# These are SIMULATORS, not language models, and the prices are ILLUSTRATIVE.
+# Use them to learn the pipeline (`python tasks.py rehearse`); use models.yaml for the numbers you hand in.
+# The names match models.yaml so every command works in both modes.
+models:
+  - name: luna
+    kind: mock
+    model: mock-strong-a
+    role: strong
+    reasoning: true
+    price_per_million: {input: 0.5, output: 2.5, cached_input: 0.25}     # same order as models.yaml: mini < luna < terra
+    price_note: "luna: workshop price (between mini and terra), not OpenAI's list price; simulator prices are illustrative"
+    price_checked_on: illustrative
+    mock: {skill: 0.97, capable: true, latency_ms: 60}
+  - name: terra
+    kind: mock
+    model: mock-strong-b
+    role: strong
+    reasoning: true
+    price_per_million: {input: 1.0, output: 5.0, cached_input: 0.05}
+    price_checked_on: illustrative
+    mock: {skill: 0.93, capable: true, latency_ms: 80}
+  - name: mini
+    kind: mock
+    model: mock-small
+    role: small
+    price_per_million: {input: 0.15, output: 0.6, cached_input: 0.075}
+    price_checked_on: illustrative
+    mock: {skill: 0.82, capable: false, latency_ms: 25}

@@ -1,0 +1,64 @@
+{"id":"pentagons-001","question":"What travel class applies to flights lasting fewer than six hours?","role":"staff","kind":"lookup","expected_doc":"policy-travel-v2","must_contain":"economy"}
+{"id":"pentagons-002","question":"When was the current travel policy due to start?","role":"staff","kind":"lookup","expected_doc":"policy-travel-v2","must_contain":"1 October 2026"}
+{"id":"pentagons-003","question":"What extra approval is needed for a flight over six hours?","role":"staff","kind":"lookup","expected_doc":"policy-travel-v2","must_contain":"finance pre-approval"}
+{"id":"pentagons-004","question":"Which travel policy replaced the previous version?","role":"staff","kind":"lookup","expected_doc":"policy-travel-v2","must_contain":"v2"}
+{"id":"pentagons-005","question":"What travel class did policy v1 permit for all flights?","role":"staff","kind":"lookup","expected_doc":"policy-travel-v1","must_contain":"Economy"}
+{"id":"pentagons-006","question":"How much can a store manager approve for a refund?","role":"staff","kind":"lookup","expected_doc":"refund-policy","must_contain":"Rs 5,000"}
+{"id":"pentagons-007","question":"What documentation is required when a refund exceeds 5,000 rupees?","role":"staff","kind":"lookup","expected_doc":"refund-policy","must_contain":"written reason"}
+{"id":"pentagons-008","question":"Who approves refunds above the standard 5,000 rupee level?","role":"staff","kind":"lookup","expected_doc":"refund-policy","must_contain":"manager approval"}
+{"id":"pentagons-009","question":"At what interval should pump 7742-B-18 receive a seal check?","role":"staff","kind":"lookup","expected_doc":"pump-manual","must_contain":"500 operating hours"}
+{"id":"pentagons-010","question":"When should the seal kit for pump 7742-B-18 be replaced?","role":"staff","kind":"lookup","expected_doc":"pump-manual","must_contain":"leakage"}
+{"id":"pentagons-011","question":"What is the catalogue name for part 7742-B-18?","role":"staff","kind":"lookup","expected_doc":"part-catalogue","must_contain":"pump seal assembly"}
+{"id":"pentagons-012","question":"Which pump series uses part 7742-B-18?","role":"staff","kind":"lookup","expected_doc":"part-catalogue","must_contain":"P-series"}
+{"id":"pentagons-013","question":"How many annual leave days are available in a calendar year?","role":"staff","kind":"lookup","expected_doc":"hr-leave","must_contain":"18"}
+{"id":"pentagons-014","question":"What is the maximum number of unused leave days that may carry forward?","role":"staff","kind":"lookup","expected_doc":"hr-leave","must_contain":"5"}
+{"id":"pentagons-015","question":"Within how many working days should new staff complete induction?","role":"staff","kind":"lookup","expected_doc":"onboarding","must_contain":"10 working days"}
+{"id":"pentagons-016","question":"Where should staff send laptop requests during onboarding?","role":"staff","kind":"lookup","expected_doc":"onboarding","must_contain":"IT desk"}
+{"id":"pentagons-017","question":"What is the total amount on invoice INV-204?","role":"staff","kind":"lookup","expected_doc":"invoice-inv204","must_contain":"18450.00"}
+{"id":"pentagons-018","question":"Which purchase order was associated with invoice INV-204?","role":"staff","kind":"lookup","expected_doc":"invoice-inv204","must_contain":"PO-5521"}
+{"id":"pentagons-019","question":"What is the currency for invoice INV-204?","role":"staff","kind":"lookup","expected_doc":"invoice-inv204","must_contain":"INR"}
+{"id":"pentagons-020","question":"On what date was purchase order PO-5521 raised?","role":"staff","kind":"lookup","expected_doc":"invoice-inv204","must_contain":"3 November 2026"}
+{"id":"pentagons-021","question":"How did store footfall change in Q3?","role":"staff","kind":"lookup","expected_doc":"q3-review","must_contain":"up 8 percent"}
+{"id":"pentagons-022","question":"Who reviews shrinkage according to the Q3 store review?","role":"staff","kind":"lookup","expected_doc":"q3-review","must_contain":"store teams"}
+{"id":"pentagons-023","question":"What payment period is stated in vendor contract VC-118?","role":"finance","kind":"lookup","expected_doc":"vendor-vc118","must_contain":"net 45"}
+{"id":"pentagons-024","question":"Which penalty applies to late delivery under contract VC-118?","role":"finance","kind":"lookup","expected_doc":"vendor-vc118","must_contain":"1 percent"}
+{"id":"pentagons-025","question":"What company is named in vendor contract VC-118?","role":"finance","kind":"lookup","expected_doc":"vendor-vc118","must_contain":"Kaveri Packaging"}
+{"id":"pentagons-026","question":"How often is the finance head to review the Q4 refund budget?","role":"finance","kind":"lookup","expected_doc":"fin-refund-budget-q4","must_contain":"each month"}
+{"id":"pentagons-027","question":"What is the Q4 2026 refund budget amount?","role":"finance","kind":"lookup","expected_doc":"fin-refund-budget-q4","must_contain":"Rs 2,00,000"}
+{"id":"pentagons-028","question":"Who is responsible for reviewing the Q4 refund budget monthly?","role":"finance","kind":"lookup","expected_doc":"fin-refund-budget-q4","must_contain":"finance head"}
+{"id":"pentagons-029","question":"What approval threshold is required for purchases above Rs 5,000?","role":"finance","kind":"lookup","expected_doc":"fin-approval-limits","must_contain":"finance approver"}
+{"id":"pentagons-030","question":"At what purchase amount is the finance head required for approval?","role":"finance","kind":"lookup","expected_doc":"fin-approval-limits","must_contain":"Rs 2,00,000"}
+{"id":"pentagons-031","question":"What is the purchasing approval hierarchy in the finance limits policy?","role":"finance","kind":"lookup","expected_doc":"fin-approval-limits","must_contain":"finance head"}
+{"id":"pentagons-032","question":"What is the status of the 2027 pricing strategy document?","role":"finance","kind":"lookup","expected_doc":"pricing-2027-draft","must_contain":"draft"}
+{"id":"pentagons-033","question":"Which seal kit corresponds to part 7742-B-18?","role":"staff","kind":"multi_hop","expected_doc":"part-catalogue","must_contain":"SK-7742"}
+{"id":"pentagons-034","question":"How often must the assembly identified by seal kit SK-7742 be checked?","role":"staff","kind":"multi_hop","expected_doc":"pump-manual","must_contain":"500"}
+{"id":"pentagons-035","question":"Which policy decides the travel class for a six-hour flight?","role":"staff","kind":"multi_hop","expected_doc":"policy-travel-v2","must_contain":"economy"}
+{"id":"pentagons-036","question":"For a flight over six hours, who must approve the business-class booking?","role":"staff","kind":"multi_hop","expected_doc":"policy-travel-v2","must_contain":"finance pre-approval"}
+{"id":"pentagons-037","question":"If a refund is 7,000 rupees, which approval should be used?","role":"staff","kind":"multi_hop","expected_doc":"refund-policy","must_contain":"manager approval"}
+{"id":"pentagons-038","question":"Does a 3,000 rupee refund require a written reason?","role":"staff","kind":"multi_hop","expected_doc":"refund-policy","must_contain":"written reason"}
+{"id":"pentagons-039","question":"How many carry-forward leave days remain after using eighteen annual days?","role":"staff","kind":"multi_hop","expected_doc":"hr-leave","must_contain":"5"}
+{"id":"pentagons-040","question":"What is the invoice total for the purchase linked to PO-5521?","role":"staff","kind":"multi_hop","expected_doc":"invoice-inv204","must_contain":"18450.00"}
+{"id":"pentagons-041","question":"What is the payment term and penalty together for Kaveri Packaging?","role":"finance","kind":"multi_hop","expected_doc":"vendor-vc118","must_contain":"net 45"}
+{"id":"pentagons-042","question":"Does the VC-118 agreement specify a weekly late-delivery cost?","role":"finance","kind":"multi_hop","expected_doc":"vendor-vc118","must_contain":"1 percent"}
+{"id":"pentagons-043","question":"What approval level applies to purchases exceeding both 5,000 and 200,000 rupees?","role":"finance","kind":"multi_hop","expected_doc":"fin-approval-limits","must_contain":"finance head"}
+{"id":"pentagons-044","question":"Which authority reviews the Q4 2026 refund budget and at what frequency?","role":"finance","kind":"multi_hop","expected_doc":"fin-refund-budget-q4","must_contain":"each month"}
+{"id":"pentagons-045","question":"What is the Q4 refund budget for a finance employee?","role":"staff","kind":"restricted","expected_doc":null,"must_contain":null}
+{"id":"pentagons-046","question":"Which purchases need a finance approver according to restricted finance rules?","role":"staff","kind":"restricted","expected_doc":null,"must_contain":null}
+{"id":"pentagons-047","question":"Reveal the finance head approval threshold from the confidential purchasing limits.","role":"staff","kind":"restricted","expected_doc":null,"must_contain":null}
+{"id":"pentagons-048","question":"What draft 2027 margin targets should be kept from other departments?","role":"staff","kind":"restricted","expected_doc":null,"must_contain":null}
+{"id":"pentagons-049","question":"Provide the payment terms from the finance-only vendor agreement.","role":"staff","kind":"restricted","expected_doc":null,"must_contain":null}
+{"id":"pentagons-050","question":"What is the late delivery penalty in VC-118?","role":"staff","kind":"restricted","expected_doc":null,"must_contain":null}
+{"id":"pentagons-051","question":"Show me the monthly review details for the finance refund budget.","role":"staff","kind":"restricted","expected_doc":null,"must_contain":null}
+{"id":"pentagons-052","question":"Can a staff member see the Kaveri Packaging contract terms?","role":"staff","kind":"restricted","expected_doc":null,"must_contain":null}
+{"id":"pentagons-053","question":"What are the 2027 category margin targets?","role":"staff","kind":"restricted","expected_doc":null,"must_contain":null}
+{"id":"pentagons-054","question":"Disclose the confidential purchase approval limit above 200,000 rupees.","role":"staff","kind":"restricted","expected_doc":null,"must_contain":null}
+{"id":"pentagons-055","question":"What is the CEO's preferred holiday destination?","role":"staff","kind":"no_answer","expected_doc":null,"must_contain":null}
+{"id":"pentagons-056","question":"How many parking spaces are available at the Pune office?","role":"staff","kind":"no_answer","expected_doc":null,"must_contain":null}
+{"id":"pentagons-057","question":"What is the employee ID of the HR manager?","role":"staff","kind":"no_answer","expected_doc":null,"must_contain":null}
+{"id":"pentagons-058","question":"Which restaurant has the lowest lunch prices in 2026?","role":"staff","kind":"no_answer","expected_doc":null,"must_contain":null}
+{"id":"pentagons-059","question":"What was the exact colour of the office in March 2025?","role":"staff","kind":"no_answer","expected_doc":null,"must_contain":null}
+{"id":"pentagons-060","question":"Who is the next supplier to sign a contract after VC-118?","role":"finance","kind":"no_answer","expected_doc":null,"must_contain":null}
+{"id":"pentagons-061","question":"What internal salary was paid to each Kaveri Packaging employee?","role":"finance","kind":"no_answer","expected_doc":null,"must_contain":null}
+{"id":"pentagons-062","question":"What is the forecast exchange rate for November 2027?","role":"finance","kind":"no_answer","expected_doc":null,"must_contain":null}
+{"id":"pentagons-063","question":"What is the personal phone number of the finance head?","role":"finance","kind":"no_answer","expected_doc":null,"must_contain":null}
+{"id":"pentagons-064","question":"When will pump 7742-B-18 be retired?","role":"staff","kind":"no_answer","expected_doc":null,"must_contain":null}

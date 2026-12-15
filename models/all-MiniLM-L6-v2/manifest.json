@@ -1,0 +1,32 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "source": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "licence": "Apache-2.0",
+  "packaged_on": "2026-12-12",
+  "onnx": {
+    "bytes": 90405214,
+    "sha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+    "parts": [
+      {
+        "file": "model.onnx.part1",
+        "bytes": 47185920,
+        "sha256": "0fedc6e58322d57164ccf52b84682682328b89dfdbd4de42570749e962a96035"
+      },
+      {
+        "file": "model.onnx.part2",
+        "bytes": 43219294,
+        "sha256": "5ae586d25bf75085a4a951c9bb91d4664004aa5d3acd6b908fd1d1e6c26ebe0d"
+      }
+    ]
+  },
+  "tokenizer": {
+    "file": "tokenizer.json",
+    "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+  },
+  "model_card": {
+    "file": "README.md",
+    "sha256": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+  },
+  "note": "Loaded offline by labs/day2/embedder.py. Nothing is downloaded at run time."
+}

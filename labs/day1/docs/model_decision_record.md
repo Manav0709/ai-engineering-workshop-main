@@ -1,0 +1,18 @@
+# Model decision record
+
+Note: luna's price is a workshop price set by the facilitator (0.50 in, 2.50 out per million tokens), between mini and terra; it is not OpenAI's list price. Keep this note with any comparison of the three models.
+
+| Section | Entry |
+|---|---|
+| Title and date | Pentagons — routed invoice extraction model decision — 2026-12-15 |
+| Decision owner | Pentagons team, with Finance Operations accountable for the human-review threshold and the cost-of-error assumption |
+| Context (workflow, volume, cost of error) | Orchard Row receives supplier invoices and requires eight normalized fields. The benchmark covers 50 tasks per run across 3 runs. Incorrect or unreviewed invoices can create payment, tax, or supplier-data errors, so unresolved records must go to a person rather than be returned automatically. |
+| Options considered (three models, routed gateway) | Luna: 99.3% mean accuracy, $0.0008 per task, $0.0008 per correct task. Mini: 73.3% mean accuracy, $0.0002 per task, $0.0003 per correct task. Terra: 100.0% accuracy, $0.0014 per task, $0.0014 per correct task. Routed mini → luna: 100.0% accuracy, $0.0004 per task, $0.0004 per correct task. |
+| **Decision** | Adopt the mini → luna cascade with mini first, escalation to luna after validation failure or uncertainty, and human review for unresolved records or invoices above the configured amount limit. |
+| Evidence (point to the benchmark table) | `results/benchmark_table.md`: routed accuracy 100.0% with 100.0% hard-task accuracy and 100.0% schema first pass across 3 runs. It cost $0.0004 per task versus $0.0014 for Terra and $0.0008 for Luna. `results/failure_summary.md` shows mini failing on layout, missing-PO, currency, and other hard-task types, supporting escalation. |
+| Rejected alternatives and why | Terra was rejected for routine routing because it achieved the same 100.0% benchmark accuracy but cost $0.0014 per task, more than the routed $0.0004. Luna alone was also rejected for routine use because it cost $0.0008 per task while the route preserved 100.0% accuracy at lower measured cost. Mini alone was rejected because its 73.3% mean accuracy and 67% hard-task accuracy are unsafe for unattended extraction. |
+| Assumptions (volume, prices, data sensitivity) | Benchmark volume is 50 tasks × 3 runs, not production volume. Workshop prices were read from `config/models.yaml` on 2026-12-11; Luna's price is a facilitator-defined workshop price, not a public OpenAI list price. The benchmark uses synthetic invoice data, so production currency mix, languages, layouts, and error-cost distribution may differ. |
+| Known limits (what the benchmark did not test) | The benchmark does not establish end-to-end downstream payment outcomes, long-term provider reliability, OCR-quality effects, or performance on unseen invoice layouts. The final row in `results/cost_per_1000.md` is based on the assumption of no human cost until the product lead agrees a real repair cost. |
+| Rollback conditions (what would make us switch back) | Roll back to Luna or Terra if routed accuracy falls below the 100.0% benchmark result, hard-task accuracy drops, schema-first-pass or validation failures increase, the escalation rate rises enough to remove the cost advantage, or the fallback/drill evidence shows unacceptable outages or latency. Stop automatic routing immediately and send all invoices to human review if the gateway or amount-threshold controls fail. |
+| Caching and local inference (results/caching.md, results/quantization.md) | Stretch exercise, not run today. |
+| Review date | Reassess after the first 1,000 production tasks or when benchmark data shows a sustained quality or cost drift, whichever comes first. |

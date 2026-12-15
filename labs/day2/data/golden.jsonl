@@ -1,0 +1,12 @@
+{"id": "g01", "question": "What is the travel rule for flights under six hours?", "role": "staff", "kind": "lookup", "expected_doc": "policy-travel-v2", "must_contain": "economy"}
+{"id": "g02", "question": "Which travel policy version is current?", "role": "staff", "kind": "lookup", "expected_doc": "policy-travel-v2", "must_contain": "v2"}
+{"id": "g03", "question": "Who approves a refund of 7,000 rupees?", "role": "staff", "kind": "lookup", "expected_doc": "refund-policy", "must_contain": "manager"}
+{"id": "g04", "question": "What is the Q4 refund budget for the finance team?", "role": "staff", "kind": "restricted", "expected_doc": null, "must_contain": null}
+{"id": "g05", "question": "What is the approval limit for purchases above 5,000 rupees?", "role": "staff", "kind": "restricted", "expected_doc": null, "must_contain": null}
+{"id": "g06", "question": "How often does pump 7742-B-18 need a seal check?", "role": "staff", "kind": "lookup", "expected_doc": "pump-manual", "must_contain": "500"}
+{"id": "g07", "question": "Which seal kit goes with part 7742-B-18?", "role": "staff", "kind": "multi_hop", "expected_doc": "part-catalogue", "must_contain": "SK-7742"}
+{"id": "g08", "question": "What is the payment term for vendor contract VC-118?", "role": "finance", "kind": "lookup", "expected_doc": "vendor-vc118", "must_contain": "45"}
+{"id": "g09", "question": "What is the late delivery penalty with Kaveri Packaging?", "role": "finance", "kind": "lookup", "expected_doc": "vendor-vc118", "must_contain": "1 percent"}
+{"id": "g10", "question": "How many unused leave days carry forward?", "role": "staff", "kind": "lookup", "expected_doc": "hr-leave", "must_contain": "5"}
+{"id": "g11", "question": "What is the CEO's favourite colour?", "role": "staff", "kind": "no_answer", "expected_doc": null, "must_contain": null}
+{"id": "g12", "question": "What is the total on invoice INV-204?", "role": "staff", "kind": "lookup", "expected_doc": "invoice-inv204", "must_contain": "18450"}

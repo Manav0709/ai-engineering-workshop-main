@@ -1,0 +1,34 @@
+# Settings shared by every lab. Change a value, run again: no code to edit.
+# Every value below is a STARTING POINT. Your team may change it, and should be able to say why.
+
+defaults:
+  temperature: 0.0            # used by any model in models.yaml that does not set its own
+  reasoning_effort: low       # used by any model with `reasoning: true` that does not set its own.
+                              # none|minimal|low|medium|high. Higher thinks longer, costs more, answers slower.
+
+budgets:
+  # ONE task (all its attempts, repairs and escalations) may not cost more than this.
+  # Above it the task FAILS CLOSED and goes to a person. Needs real prices in models.yaml.
+  max_cost_per_task_usd: 0.05
+  max_calls_per_task: 4       # model calls allowed per task (first try + repair + escalation)
+  # A whole run (benchmark, drill) stops when it has spent this much. null = no run limit.
+  # `python tasks.py benchmark` also accepts --max-spend-usd on the command line.
+  max_spend_usd_per_run: null
+
+resilience:                   # see docs/gateway-guide.md for what each one does
+  max_attempts: 3             # tries per model for transient errors
+  breaker_threshold: 3        # consecutive failures before the breaker opens
+  breaker_cooldown_s: 30      # how long an open breaker waits before one probe call
+  backoff_base_s: 0.5
+  backoff_cap_s: 8
+  deadline_s: 90              # overall limit for one gateway call, across retries and fallback
+
+routing:                      # Day 1 Step 5: the policy your team owns
+  small_model: mini           # tried first
+  strong_model: luna          # tried when the small model fails or flags the document
+  small_agreement_runs: 1     # 2 = run the small model twice; disagreement escalates (costs more)
+  human_review_amount_limit: 10000   # TODO(lab): the product lead sets this (invoice currency units)
+  human_queue_path: runs/human_queue.jsonl
+
+tracing:
+  local_path: runs/traces.jsonl     # always written. Langfuse is added automatically when its keys are in .env

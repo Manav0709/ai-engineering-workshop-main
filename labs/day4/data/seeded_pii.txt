@@ -1,0 +1,3 @@
+Customer Ravi Kapoor, PAN ABCDE1234F, phone 98111 22233, mail ravi.k@example.com.
+Aadhaar 4321 8765 1234 on file; alt phone +91 90000 11122.
+Order 55210003 has no personal data.

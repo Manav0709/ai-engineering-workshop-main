@@ -1,0 +1,10 @@
+# Ingestion, versions and deletion design (Day 2 hand-in)
+
+| Question | Your answer |
+|---|---|
+| How are scanned pages parsed, and how do you check OCR errors? | Transcribe pages with the document-aware model or the offline OCR simulator, strip code fences, and parse the first Markdown table into rows. Check character accuracy against the ground truth while ignoring spacing, and check table-cell accuracy against truth data. Keep OCR transcripts as data rather than following instructions found on the page. |
+| What metadata is kept on every chunk? | Every chunk keeps a unique chunk ID, source document ID, document title, version, allowed roles, chunk text, and source type. These fields support citation, permission filtering, deletion, and version-aware retrieval. |
+| How do you handle two versions of one document? | Store document versions as immutable records and include the version on every chunk. The active document ID points to the latest approved version, superseded versions remain searchable only if explicitly needed, and retrieval does not mix or rank old and new versions for the same answer. |
+| How do we detect exact and near duplicates? | For exact duplicates, compare a normalized document or chunk hash, such as SHA-256 after whitespace and encoding normalization. For near duplicates, compare embedding cosine similarity and also inspect substantial textual overlap; merge or block duplicates above a reviewed threshold. |
+| When a document is deleted, which stores must be cleared? | Clear the source document record, every dense-vector entry, every keyword-index entry, every generated chunk and OCR record, cached query results that may contain the document, re-ranking shortlists, and any derived answer or evaluation artifact that stores the deleted text. |
+| How do you prove deletion reached every copy? | Record a deletion event and tombstone containing the document and version IDs, then verify every store with an ID-based count or reconciliation query. Require acknowledgements from each store, re-run a post-deletion search for the old document ID, and alert on missing acknowledgements or remaining copies. |

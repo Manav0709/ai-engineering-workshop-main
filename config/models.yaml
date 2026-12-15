@@ -1,0 +1,64 @@
+# REAL models: the ones you benchmark and route between.
+# Prices are filled in (11 Dec 2026). Check the model ids, then run:   python tasks.py smoke
+#
+# NOTE ON LUNA'S PRICE (set 12 Dec 2026): gpt-6-luna is used as a STRONG model in this workshop, and its
+# price below (0.50 in, 0.25 cached in, 2.50 out) is a WORKSHOP PRICE set by the facilitator, between gpt-4o-mini and
+# gpt-6.1-terra. It is not OpenAI's list price. Say so in any table or memo that compares the three models.
+#
+# PRICES. USD per million tokens, Standard tier, read from OpenAI's price page and dated in
+# price_checked_on (11 Dec 2026). Prices change: the facilitator re-checks them the week of the
+# workshop. Never type prices from memory. cached_input is the price of input tokens served from the
+# prompt cache (Day 1 caching step, python tasks.py cache-check): gpt-6.1-terra 0.05, gpt-4o-mini 0.075
+# as read on 11 Dec; re-check both, they differ a lot between models.
+#
+# FIELDS
+#   name               your short label; used in commands and tables (luna, mini, terra)
+#   kind               openai_responses  (the OpenAI Responses API)
+#   model              the model id sent to the API
+#   role               strong | small   (a note for people; routing is set in settings.yaml)
+#   price_note         optional; printed under every benchmark and cost table that compares the models
+#   reasoning          true for a reasoning model (it thinks before it answers, and bills for the thinking)
+#   reasoning_effort   optional per-model override: none | minimal | low | medium | high
+#                      (if omitted, settings.yaml -> defaults -> reasoning_effort is used. High effort is
+#                       the biggest cost risk in this workshop: leave it low unless you can show it pays.)
+#   max_output_tokens  the reply limit. For a reasoning model it INCLUDES the thinking tokens, so
+#                      it must be generous; if replies come back cut off, raise it.
+#   temperature        0.0 = steadiest answers. null = do not send it (use for models that fix it
+#                      themselves: if `python tasks.py smoke` says a model rejects temperature, set null)
+#   timeout_s          give up on ONE attempt after this long (the gateway then retries or falls back)
+models:
+  - name: luna
+    kind: openai_responses
+    model: gpt-6-luna
+    role: strong
+    reasoning: true
+    price_per_million: {input: 0.50, output: 2.50, cached_input: 0.25}   # WORKSHOP PRICE, not the list price: see the note above
+    price_note: "luna: workshop price set by the facilitator (0.50 in, 0.25 cached in, 2.50 out per million tokens), between mini and terra; not OpenAI's list price"
+    price_checked_on: "2026-12-11"
+    max_output_tokens: 4000
+    temperature: null
+    timeout_s: 60
+
+  - name: mini
+    kind: openai_responses
+    model: gpt-4o-mini
+    role: small
+    reasoning: false
+    price_per_million: {input: 0.15, output: 0.60, cached_input: 0.075}
+    price_checked_on: "2026-12-11"
+    max_output_tokens: 1024
+    temperature: 0.0
+    timeout_s: 30
+
+  # gpt-6.1-terra is the recommended third model (confirmed with Gemini Solutions by Fri 11 Dec).
+  # If the cohort is told to use a different third model, change `model:` only.
+  - name: terra
+    kind: openai_responses
+    model: gpt-6.1-terra
+    role: strong
+    reasoning: true
+    price_per_million: {input: 1.00, output: 5.00, cached_input: 0.05}
+    price_checked_on: "2026-12-11"
+    max_output_tokens: 4000
+    temperature: null
+    timeout_s: 60

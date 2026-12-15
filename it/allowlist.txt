@@ -1,0 +1,9 @@
+# Network destinations for the Advanced Enterprise AI Engineering workshop (14-18 Dec 2026).
+# HTTPS (port 443) only. Same list for the venue, home networks and the corporate VPN. See it/README.md.
+api.openai.com
+github.com
+codeload.github.com
+pypi.org
+files.pythonhosted.org
+registry.npmjs.org
+# Plus the Langfuse host URL issued by Gemini Solutions (one host for every team).

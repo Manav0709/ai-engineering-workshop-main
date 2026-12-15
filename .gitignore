@@ -1,0 +1,18 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+# run output stays on your laptop; the folders are kept with a .gitkeep file
+runs/*
+!runs/.gitkeep
+results/*
+!results/.gitkeep
+# vector stores and scratch databases built in the labs
+.chroma/
+*.sqlite
+*.sqlite3
+# the 8-bit model you make on Day 1 (python tasks.py quantize) stays on your laptop
+models/local/

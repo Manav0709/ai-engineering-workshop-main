@@ -1,0 +1,175 @@
+{
+  "template": "template.pptx",
+  "slide_size_inches": [
+    13.333,
+    7.5
+  ],
+  "layouts": [
+    {
+      "name": "OR Title",
+      "placeholders": [
+        {
+          "idx": 0,
+          "type": "CENTER_TITLE",
+          "name": "Title 1"
+        },
+        {
+          "idx": 1,
+          "type": "SUBTITLE",
+          "name": "Subtitle 2"
+        },
+        {
+          "idx": 10,
+          "type": "DATE",
+          "name": "Date Placeholder 3"
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER",
+          "name": "Footer Placeholder 4"
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER",
+          "name": "Slide Number Placeholder 5"
+        }
+      ]
+    },
+    {
+      "name": "OR Content",
+      "placeholders": [
+        {
+          "idx": 0,
+          "type": "TITLE",
+          "name": "Title 1"
+        },
+        {
+          "idx": 1,
+          "type": "OBJECT",
+          "name": "Content Placeholder 2"
+        },
+        {
+          "idx": 10,
+          "type": "DATE",
+          "name": "Date Placeholder 3"
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER",
+          "name": "Footer Placeholder 4"
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER",
+          "name": "Slide Number Placeholder 5"
+        }
+      ]
+    },
+    {
+      "name": "OR Section",
+      "placeholders": [
+        {
+          "idx": 0,
+          "type": "TITLE",
+          "name": "Title 1"
+        },
+        {
+          "idx": 1,
+          "type": "BODY",
+          "name": "Text Placeholder 2"
+        },
+        {
+          "idx": 10,
+          "type": "DATE",
+          "name": "Date Placeholder 3"
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER",
+          "name": "Footer Placeholder 4"
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER",
+          "name": "Slide Number Placeholder 5"
+        }
+      ]
+    },
+    {
+      "name": "OR Two Column",
+      "placeholders": [
+        {
+          "idx": 0,
+          "type": "TITLE",
+          "name": "Title 1"
+        },
+        {
+          "idx": 1,
+          "type": "OBJECT",
+          "name": "Content Placeholder 2"
+        },
+        {
+          "idx": 2,
+          "type": "OBJECT",
+          "name": "Content Placeholder 3"
+        },
+        {
+          "idx": 10,
+          "type": "DATE",
+          "name": "Date Placeholder 4"
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER",
+          "name": "Footer Placeholder 5"
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER",
+          "name": "Slide Number Placeholder 6"
+        }
+      ]
+    },
+    {
+      "name": "OR Closing",
+      "placeholders": [
+        {
+          "idx": 0,
+          "type": "TITLE",
+          "name": "Title 1"
+        },
+        {
+          "idx": 10,
+          "type": "DATE",
+          "name": "Date Placeholder 2"
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER",
+          "name": "Footer Placeholder 3"
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER",
+          "name": "Slide Number Placeholder 4"
+        }
+      ]
+    }
+  ],
+  "fonts": [
+    "Calibri"
+  ],
+  "palette": {
+    "green": "1F4E3D",
+    "amber": "E0A526",
+    "text": "333333",
+    "grey": "6B7B73",
+    "white": "FFFFFF"
+  },
+  "limits": {
+    "max_slides_default": 6,
+    "max_words_per_slide": 70,
+    "max_bullets_per_slide": 6
+  },
+  "citations": "Every slide that states a fact lists its sources in the speaker notes, one per line: 'Source: <doc id> p<page>', for example 'Source: q3-results p1'."
+}

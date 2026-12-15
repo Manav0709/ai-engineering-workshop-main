@@ -1,0 +1,62 @@
+[
+  {
+    "id": "scan-grn-1142",
+    "file": "scan-grn-1142.png",
+    "title": "Goods received note GRN-1142 (scanned)",
+    "roles": [
+      "staff",
+      "finance"
+    ],
+    "version": "v1",
+    "kind": "scanned page",
+    "text": "Orchard Row Retail Pvt Ltd\nGOODS RECEIVED NOTE  GRN-1142\nWarehouse: Faridabad DC 2      Received: 9 December 2026\nSupplier: Zephyr Cable Systems      Purchase order: PO-92919\nPart 7742-B-18  Hex bolts M8 (box)        ordered 40   received 34\nPart 3310-K-02  Cleaning concentrate 5L   ordered 36   received 36\nShort delivery: 6 boxes of 7742-B-18 to follow by 16 December 2026.\nDamaged on arrival: none.  Checked by: S. Mehta (stores)"
+  },
+  {
+    "id": "scan-courier-rates",
+    "file": "scan-courier-rates.png",
+    "title": "Courier rate card 2026-27 (scanned table)",
+    "roles": [
+      "finance"
+    ],
+    "version": "v1",
+    "kind": "table",
+    "text": "Orchard Row Retail: courier rate card 2026-27 (INR per parcel)\nFinance use only. Effective 1 January 2027. Rates exclude GST.\n\n| Zone | Up to 1 kg | 1 to 5 kg | Over 5 kg | Transit days |\n|---|---|---|---|---|\n| Local (Delhi NCR) | 45 | 90 | 160 | 1 |\n| North | 70 | 140 | 260 | 2 |\n| West | 85 | 175 | 320 | 3 |\n| South | 95 | 190 | 350 | 4 |\n| North-East | 120 | 240 | 450 | 5 |",
+    "table": [
+      {
+        "Zone": "Local (Delhi NCR)",
+        "Up to 1 kg": "45",
+        "1 to 5 kg": "90",
+        "Over 5 kg": "160",
+        "Transit days": "1"
+      },
+      {
+        "Zone": "North",
+        "Up to 1 kg": "70",
+        "1 to 5 kg": "140",
+        "Over 5 kg": "260",
+        "Transit days": "2"
+      },
+      {
+        "Zone": "West",
+        "Up to 1 kg": "85",
+        "1 to 5 kg": "175",
+        "Over 5 kg": "320",
+        "Transit days": "3"
+      },
+      {
+        "Zone": "South",
+        "Up to 1 kg": "95",
+        "1 to 5 kg": "190",
+        "Over 5 kg": "350",
+        "Transit days": "4"
+      },
+      {
+        "Zone": "North-East",
+        "Up to 1 kg": "120",
+        "1 to 5 kg": "240",
+        "Over 5 kg": "450",
+        "Transit days": "5"
+      }
+    ]
+  }
+]
