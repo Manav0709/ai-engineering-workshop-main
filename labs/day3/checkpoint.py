@@ -15,7 +15,17 @@ def run_resumable(steps: list[tuple[str, callable]], state_path: Path) -> list[s
       BEFORE moving on, so a crash after the call never repeats it.
     - Return the names of the steps that ran in this call.
     """
-    raise NotImplementedError("Exercise 4: implement run_resumable()")
+    if state_path.exists():
+        state = json.loads(state_path.read_text(encoding="utf-8"))
+    else:
+        state = {"done": []}
+
+    for step_name, step_func in steps:
+        if step_name not in state["done"]:
+            step_func()
+            state["done"].append(step_name)
+            state_path.write_text(json.dumps(state), encoding="utf-8")
+    return state["done"]
 
 
 def read_state(state_path: Path) -> dict:
