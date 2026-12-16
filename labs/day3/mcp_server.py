@@ -65,7 +65,18 @@ def draft(order_id: str, amount: float) -> dict:
     4. Return {"order_id": ..., "amount": ..., "needs_approval": needs_approval(amount), "executed": False}.
     Never call SYSTEM.refund() here: drafting is read-only.
     """
-    raise NotImplementedError("Exercise 5: implement draft() in labs/day3/mcp_server.py")
+    tools.validate_tool_call("draft_refund", {"order_id": order_id, "amount": amount})
+    order = SYSTEM.get(order_id)
+    if not order:
+        raise tools.ToolError(f"no order with id {order_id}")
+    if amount > order["amount"]:
+        raise tools.ToolError(f"refund amount {amount} is larger than order amount {order['amount']}")
+    return {
+        "order_id": order_id,
+        "amount": amount,
+        "needs_approval": needs_approval(amount),
+        "executed": False
+    }
 
 
 if __name__ == "__main__":

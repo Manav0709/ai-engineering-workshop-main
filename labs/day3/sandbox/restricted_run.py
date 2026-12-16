@@ -58,7 +58,7 @@ def _refuse(event, detail):
     raise PermissionError("sandbox: %s refused (%s)" % (event, detail))
 
 def _inside(path, roots):
-    p = _norm(path)
+    p = _norm(os.path.realpath(path))
     return any((p + os.sep).startswith(r) for r in roots)
 
 def _hook(event, args):
