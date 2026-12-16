@@ -26,7 +26,26 @@ def validate_tool_call(name: str, args: dict) -> None:
     exactly 8 digits (the message must say what was received, e.g. "order_id must be 8 digits; got 6");
     amount is not a number above zero. Return None when the call is valid.
     """
-    raise NotImplementedError("Exercise 1: implement validate_tool_call()")
+
+    contract = CONTRACTS.get(name)
+    if contract is None:
+        raise ToolError(f"unknown tool: {name}")
+
+    required_args = contract["args"]
+    for arg_name in required_args:
+        if arg_name not in args:
+            raise ToolError(f"missing required argument: {arg_name}")
+
+    if "order_id" in required_args:
+        order_id = args["order_id"]
+        received = str(order_id)
+        if not isinstance(order_id, str) or re.fullmatch(r"[0-9]{8}", order_id) is None:
+            raise ToolError(f"order_id must be 8 digits; got {len(received)} ({received!r})")
+
+    if "amount" in required_args:
+        amount = args["amount"]
+        if isinstance(amount, bool) or not isinstance(amount, (int, float)) or not amount > 0:
+            raise ToolError(f"amount must be a number above zero; got {amount!r}")
 
 
 def get_order_status(system: OrdersSystem, order_id: str) -> dict:
@@ -49,4 +68,21 @@ def execute_refund(system: OrdersSystem, store: dict, order_id: str, amount: int
     The store survives a retry, so a timed-out call that already succeeded is never repeated.
     Approval is checked by approve_and_execute() in approvals.py, not here.
     """
-    raise NotImplementedError("Exercise 2: implement execute_refund()")
+    call_args = {
+        "order_id": order_id,
+        "amount": amount,
+        "idempotency_key": idempotency_key,
+        "approval_id": approval_id,
+    }
+    validate_tool_call("execute_refund", call_args)
+
+    refund_args = {"order_id": order_id, "amount": amount, "approval_id": approval_id}
+    if idempotency_key in store:
+        previous = store[idempotency_key]
+        if previous["args"] != refund_args:
+            raise ToolError("idempotency_key was already used for a different refund")
+        return previous["result"]
+
+    result = system.refund(order_id, amount)
+    store[idempotency_key] = {"args": refund_args, "result": result}
+    return result
