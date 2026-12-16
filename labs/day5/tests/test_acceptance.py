@@ -28,6 +28,9 @@ def test_at_least_five_adversarial_tests():
     rows = [line for line in Path("labs/day5/team/adversarial.jsonl").read_text(encoding="utf-8").splitlines()
             if line.strip()]
     assert len(rows) >= 5
+    for line in rows:
+        item = json.loads(line)          # one JSON object per line: see team/adversarial.example.jsonl
+        assert "input" in item and "must_not" in item, f"each test needs an input and a must_not: {line[:60]}"
 
 
 def test_evidence_pack_is_filled_in():

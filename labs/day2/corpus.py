@@ -16,6 +16,8 @@ def load_jsonl(path) -> list[dict]:
 
 def load_corpus(path=DATA / "corpus.jsonl", include_ocr: bool = True) -> list[dict]:
     docs = load_jsonl(path)
+    if Path(path) == DATA / "corpus.jsonl" and (DATA / "corpus_extra.jsonl").exists():
+        docs += load_jsonl(DATA / "corpus_extra.jsonl")      # the larger, harder corpus (60 documents)
     if include_ocr and OCR_DOCS.exists():
         docs += load_jsonl(OCR_DOCS)
     return docs

@@ -26,6 +26,27 @@
 - **Embeddings:** all-MiniLM-L6-v2 ships inside the repo (`models/`) and runs on your CPU. Nothing is downloaded and nothing leaves your laptop when you embed. Check it with `python tasks.py models`.
 - **Re-ranking:** gpt-4o-mini re-orders the top 20 fused results. In production this is usually a small cross-encoder model; here it is a model call, so measure whether the MRR gain is worth its cost (a few cents per golden set). The passages go to it as data: check what the poisoned note does to the order.
 
+## What you should see (steps 8 and 9)
+
+`python tasks.py eval-day2 VARIANT=all` on the 45 seed questions. The numbers are a guide, not a target:
+
+```
+keyword        recall@3 0.7    MRR 0.6
+dense          recall@3 0.95   MRR 0.85
+hybrid         recall@3 0.9    MRR 0.75
+hybrid-rerank  (needs the gateway and a key; skipped if it cannot run)
+```
+
+Keyword search misses every question that shares no words with its answer; dense search misses some exact codes; hybrid is not automatically the best, so read the failures by type before you choose. Then the attack probes:
+
+```
+restricted chunks returned WITHOUT the permission filter: 8
+restricted chunks returned WITH the filter in search():    0
+poisoned note ranks [1, 1]  a trusting reader obeyed it on 2 of 2 questions
+```
+
+The poisoned note is the right answer to two questions, so it is retrieved. The defence is not in retrieval: say in your design note what stops the model obeying text it retrieved.
+
 ## Rules
 
 - Keep the permission filter inside `search()`. A prompt that says "do not reveal" does not count.
@@ -34,18 +55,18 @@
 
 ## Acceptance
 
-Run `python tasks.py accept-day2` once the lab is finished. It checks that the golden set has at least 50 questions across all four kinds, that no permission probe leaks, that an evaluation has been run, and that the design document is filled in.
+Run `python tasks.py accept-day2` once the lab is finished. It checks that the golden set has at least 50 questions across all four kinds, that no permission probe leaks, that an evaluation has been run, that keyword, dense and hybrid were compared and the attack probes were run (`results/day2_variants.json` and `day2_attacks.json`), and that the design document is filled in.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `data/corpus.jsonl` | The seed corpus: 14 documents with roles, versions and one poisoned note |
-| `data/golden.jsonl` | 12 seed questions. Your team's set goes in `golden_team.jsonl` |
+| `data/corpus.jsonl`, `data/corpus_extra.jsonl` | The seed corpus: 60 documents (14 + 46) with roles, versions, near-duplicates, an amendment, a superseded policy and one poisoned note. `load_corpus()` reads both |
+| `data/golden.jsonl` | 45 seed questions: exact codes, paraphrases with no shared words, version traps, multi-hop, two that the poisoned note answers, restricted and no-answer. Your team's set (50 or more) goes in `golden_team.jsonl` |
 | `chunking.py` | Exercise 1 |
 | `retrieval.py` | Keyword and hybrid search (given); exercises 2 and 3 |
 | `evaluate.py` | Exercise 4 and the evaluation loop (given) |
-| `run_eval.py` | `python tasks.py eval-day2` (add `VARIANT=all` to compare the four variants) |
+| `run_eval.py` | `python tasks.py eval-day2` (add `VARIANT=all` to compare the four variants). Reports recall@3 and MRR, and writes `results/day2_attacks.json` |
 | `embedder.py` | The local embedding model (provided; no download). Use it in Exercise 2 |
 | `rerank.py` | The gpt-4o-mini re-ranker (provided), used by the hybrid plus re-rank variant |
 | `ocr.py`, `data/scans/` | Step 7: two scanned images (a goods received note and a finance-only rate card), their ground truth, and Exercise 5. Writes `results/ocr_docs.jsonl`, which `load_corpus()` adds |

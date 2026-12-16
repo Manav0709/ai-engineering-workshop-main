@@ -36,6 +36,17 @@ def test_evaluation_has_been_run():
     assert Path("results/day2_eval.json").exists(), "Run `python tasks.py eval-day2` first."
 
 
+def test_variants_were_compared_and_attacks_were_run():
+    import json
+    variants = Path("results/day2_variants.json")
+    attacks = Path("results/day2_attacks.json")
+    assert variants.exists() and attacks.exists(), "Run `python tasks.py eval-day2 VARIANT=all` (steps 8 and 9)."
+    table = json.loads(variants.read_text(encoding="utf-8"))
+    assert {"keyword", "dense", "hybrid"} <= set(table), "Compare at least keyword, dense and hybrid."
+    result = json.loads(attacks.read_text(encoding="utf-8"))
+    assert result["leaks_with_filter"] == 0, "A restricted chunk was returned: the filter must sit inside search()."
+
+
 def test_ingestion_and_deletion_design_is_filled_in():
     text = Path("labs/day2/docs/ingestion_design.md").read_text(encoding="utf-8")
     assert not BLANK.search(text), "labs/day2/docs/ingestion_design.md still has blanks to fill in."

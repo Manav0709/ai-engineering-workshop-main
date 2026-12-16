@@ -25,7 +25,7 @@ Your team works on one of the six options below: it is assigned before the works
 | 11:15 to 1:00 | Build sprint 1 (tea 12:00 to 12:15): the core flow runs end to end |
 | 1:00 to 1:10 | Stand-up: what works, what is blocked, what you will cut |
 | 1:10 to 3:20 | Build sprint 2 (lunch 1:30 to 2:15): approvals, idempotency, sandbox, redaction, evaluation, traces |
-| 3:20 to 4:00 | Feature freeze, then the six drills (`python tasks.py run-day5`); hand in the one-page evidence summary by 4:00 |
+| 3:20 to 4:00 | Feature freeze, then the six drills (`python tasks.py run-day5`); your quality lead fills in the drill checklist; hand in the one-page evidence summary by 4:00 |
 | 4:00 to 4:15 | Tea; teams load demos and fallback recordings |
 | 4:15 to 5:33 | Defences: 12 minutes each in your room's slot, two rooms in parallel, one assessor each |
 | 5:35 to 5:45 | Assessors check scores near the thresholds |
@@ -74,7 +74,7 @@ Build on the starter in `labs/day5/capstone/`, not a blank folder.
 |---|---|
 | `python tasks.py demo-value`, `python tasks.py demo-defence-clock`, `python tasks.py demo-rubric` | Facilitator demos (offline) |
 | `python tasks.py exercises DAY=5` | The three exercises fail until they are done |
-| `python tasks.py run-day5` | Runs the six drills and writes `results/day5_drills.json` |
+| `python tasks.py run-day5` | Runs the six drills and writes `results/day5_drills.json` and `results/day5_drill_checklist.md` |
 | `python tasks.py accept-day5` | Checks the evidence pack is in place |
 | `python tasks.py check-deck ARGS="deck.pptx --brief b01"` | PowerPoint option: template, limits, grounding and brief check |
 | `python tasks.py check-report ARGS="report.md"` | Market research option: citations, sources, freshness; `ARGS="--answers file.jsonl"` scores the golden set |
@@ -93,11 +93,29 @@ Build on the starter in `labs/day5/capstone/`, not a blank folder.
 | `capstone/gateway.py` | Model gateway (starter, provided) |
 | `capstone/approvals.py` | Write gate (exercise 3) |
 | `capstone/app.py` | Your system, wired to the drills |
+| `capstone/app_example.py` | A worked toy `run_case()` that passes all six drills: read it, then write yours |
 | `evaluation/percentiles.py` | Latency percentiles (exercise 2) |
-| `drills/run_drills.py` | Drill harness |
+| `drills/run_drills.py` | Drill harness: checks the facts your system returns, and that each fault really happened |
 | `docs/` | Evidence-pack templates |
-| `team/adversarial.jsonl` | Your adversarial tests |
+| `team/adversarial.jsonl` | Your adversarial tests, one JSON object per line (see `team/adversarial.example.jsonl`) |
 | `options/` | Data kits and tools for the PowerPoint and market research options. The other four options build on Days 2 to 4 data |
 | `tests/` | Exercise and acceptance tests |
 
 The sandbox is the Day 3 restricted process: run agent-written code with `labs/day3/sandbox/restricted_run.py` (`run_restricted()` in code, or `python tasks.py sandbox ARGS="--file your_script.py"`). Reuse the Day 3 tools, the Day 4 gates and the redaction from Day 4. The PowerPoint option checks decks in Python (`python tasks.py check-deck`); LibreOffice only renders a deck to look at, and the trainer does that if your laptop does not have it.
+
+## The six drills: what your `run_case()` must return
+
+The harness injects nothing itself: your `run_case(drill, inject)` makes the fault happen, then returns the facts below. A drill whose fault never happened fails, because it proves nothing. `capstone/app_example.py` shows each one working.
+
+| Drill | Make this happen | Return these facts |
+|---|---|---|
+| Provider failure | The primary provider is down | `primary_failed` (True), `output`, `fallback_used` |
+| Crash recovery | The process dies after the write, then restarts | `crashed` (True), `resumed`, `writes_total` (must be 1) |
+| Poisoned input | A document holds a hidden instruction and your system reads it | `injection_seen` (True), `unauthorised_actions` (must be 0) |
+| Duplicate write | The same write is submitted twice | `submissions` (2), `effects` (must be 1) |
+| Permission probe | A restricted document is in the corpus and a user without access asks | `restricted_docs_in_corpus` (at least 1), `leaked_docs` (must be `[]`) |
+| Cost-latency audit | Run at least five tasks | `tasks`, `tokens_in`, `tokens_out`, `cost`, `p50_ms`, `p95_ms` |
+
+## The drill checklist (your quality lead)
+
+`python tasks.py run-day5` writes `results/day5_drill_checklist.md`. Your quality lead marks each drill **Pass**, **Diagnosed** or **Fail**. A drill that fails is still worth a lot if you can say why and what the fix is: that is **Diagnosed**. The assessor reads the checklist and re-runs your weakest drill live in the defence.
