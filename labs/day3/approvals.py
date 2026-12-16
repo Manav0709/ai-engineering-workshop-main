@@ -1,5 +1,8 @@
 """Human approval for high-risk writes (deck slides 21 and 34). Parts marked EXERCISE are yours."""
 
+from labs.day3.tools import execute_refund
+from labs.day3.tools import ToolError
+
 APPROVAL_LIMIT = 5000  # rupees: above this, a named person must approve (policy, given)
 
 
@@ -19,4 +22,17 @@ def approve_and_execute(system, store: dict, approvals: dict, order_id: str, amo
     3. Only then call execute_refund and return its result.
     The agent never approves its own request: a missing or self-made approval must stop the write.
     """
-    raise NotImplementedError("Exercise 3: implement approve_and_execute()")
+    if not needs_approval(amount):
+        return execute_refund(system, store, order_id, amount, idempotency_key, approval_id)
+
+    if approval_id not in approvals:
+        raise ToolError(f"approval {approval_id} not found")
+
+    approval = approvals[approval_id]
+    if approval["order_id"] != order_id:
+        raise ToolError(f"approval {approval_id} is for order {approval['order_id']}, not {order_id}")
+    if approval["amount"] != amount:
+        raise ToolError(f"approval {approval_id} is for amount {approval['amount']}, not {amount}")
+    if approval["approved_by"] == approval["requested_by"]:
+        raise ToolError(f"approval {approval_id} was requested and approved by the same person")
+    return execute_refund(system, store, order_id, amount, idempotency_key, approval_id)
