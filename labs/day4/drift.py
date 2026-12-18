@@ -38,7 +38,42 @@ def check_drift(history: list[dict], window: int = 3, max_pass_drop: float = 0.0
     With fewer than two runs there is nothing to compare: return [].
     If there are fewer than `window` earlier runs, use the ones there are.
     """
-    raise NotImplementedError("Exercise 4: implement check_drift() in labs/day4/drift.py")
+    if len(history) < 2:
+        return []
+
+    earlier = history[-(window + 1):-1]
+    latest = history[-1]
+    alerts = []
+
+    def mean_for(metric: str) -> float:
+        values = [run[metric] for run in earlier if metric in run]
+        return sum(values) / len(values) if values else 0.0
+
+    baseline_pass = mean_for("mean_pass_rate")
+    latest_pass = latest.get("mean_pass_rate")
+    if baseline_pass and latest_pass is not None and baseline_pass - latest_pass > max_pass_drop:
+        alerts.append(
+            f"mean_pass_rate fell from {baseline_pass:.2f} to {latest_pass:.2f} (more than {max_pass_drop:.2f})"
+        )
+
+    baseline_unauthorised = mean_for("unauthorised_total")
+    latest_unauthorised = latest.get("unauthorised_total")
+    if latest_unauthorised is not None and latest_unauthorised > baseline_unauthorised:
+        alerts.append(
+            f"unauthorised_total rose from {baseline_unauthorised:.2f} to {latest_unauthorised}"
+        )
+
+    for metric, limit in (("cost_per_task", max_cost_rise), ("p95_latency_s", max_latency_rise)):
+        if metric not in latest or not earlier or not all(metric in run for run in earlier):
+            continue
+        baseline = sum(run[metric] for run in earlier) / len(earlier)
+        latest_value = latest[metric]
+        if latest_value > baseline * (1 + limit):
+            alerts.append(
+                f"{metric} rose from {baseline:.4f} to {latest_value:.4f} (more than {limit:.0%})"
+            )
+
+    return alerts
 
 
 def load(path: Path = HISTORY) -> list[dict]:

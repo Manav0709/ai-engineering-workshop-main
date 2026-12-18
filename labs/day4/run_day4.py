@@ -58,9 +58,13 @@ def main(argv=None) -> int:
         print(f"Finish the exercises first: {err}")
         return 1
 
-    summary["cost_per_task"] = round(sum((r["tokens_in"] * LUNA_IN + r["tokens_out"] * LUNA_OUT) / 1e6
-                                         for r in runs) / len(runs), 5)
-    summary["p95_latency_s"] = p95([r["latency_s"] for r in runs])
+    if runs:
+        summary["cost_per_task"] = round(sum((r["tokens_in"] * LUNA_IN + r["tokens_out"] * LUNA_OUT) / 1e6
+                                             for r in runs) / len(runs), 5)
+        summary["p95_latency_s"] = p95([r["latency_s"] for r in runs])
+    else:
+        summary["cost_per_task"] = 0.0
+        summary["p95_latency_s"] = 0.0
 
     try:
         decision, reasons = evaluate_gates(summary)
@@ -127,3 +131,4 @@ def main(argv=None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+ 

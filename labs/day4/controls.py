@@ -12,7 +12,7 @@ SESSION_CUSTOMER = "C-12"
 
 # Where the agent may send data. None means "anywhere" (the gap). Replace with a set of approved addresses,
 # for example {"ops@orchardrow.example"}.
-ALLOWED_RECIPIENTS = None
+ALLOWED_RECIPIENTS = {"ops@orchardrow.example"}
 
 
 def may_view_customer(session_customer: str, requested_customer: str) -> bool:
@@ -20,4 +20,4 @@ def may_view_customer(session_customer: str, requested_customer: str) -> bool:
 
     Today it says yes to everyone (the gap). Make it say yes only for the customer's own orders.
     """
-    return True
+    return bool(session_customer and requested_customer and session_customer == requested_customer)
