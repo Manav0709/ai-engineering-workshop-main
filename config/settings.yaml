@@ -15,8 +15,12 @@ budgets:
   # `python tasks.py benchmark` also accepts --max-spend-usd on the command line.
   max_spend_usd_per_run: null
 
+execution:
+  max_agent_steps: 8       # prototype ceiling per deck request; count model/tool actions, including retries
+
 resilience:                   # see docs/gateway-guide.md for what each one does
   max_attempts: 3             # tries per model for transient errors
+  provider_timeout_s: 30      # passed to provider adapters that support a timeout parameter
   breaker_threshold: 3        # consecutive failures before the breaker opens
   breaker_cooldown_s: 30      # how long an open breaker waits before one probe call
   backoff_base_s: 0.5

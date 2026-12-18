@@ -15,7 +15,7 @@ Everything here is synthetic and belongs to the fictional retailer. No images, n
 | `data/scan_truth.json` | The true text of the scanned page, to score your OCR step against |
 | `data/briefs.jsonl` | 16 briefs: topic, audience, the role asking, max slides, and key points with their source and page |
 | `deck.py` | Provided: `new_deck()` and `add_slide()` build slides on the template |
-| `tools.py` | The four tools: `search_inputs` and `get_template` work; `build_deck` and `publish_deck` are yours |
+| `tools.py` | The four tools: role-filtered `search_inputs`, `get_template`, checked `build_deck`, and approval-gated, idempotent `publish_deck` |
 | `checks.py` | Provided: the automatic deck check (template, limits, grounding, brief) |
 | `render.py` | Optional: renders a deck to PDF if LibreOffice is installed |
 
@@ -33,11 +33,15 @@ Everything here is synthetic and belongs to the fictional retailer. No images, n
 
 | Tool | Type | Notes |
 |---|---|---|
-| `search_inputs(query, role, k)` | read | Works as a keyword baseline. The role filter sits inside, before ranking. Swap the ranking for your Day 2 hybrid search |
+| `search_inputs(query, role, k)` | read | Day 2 hybrid keyword+dense RRF; role filter sits inside the tool before ranking |
 | `get_template()` | read | Layouts, placeholders, fonts, colours and limits as typed data |
-| `build_deck(brief, outline)` | controlled write | Yours. One draft per brief in `results/decks/`; use `deck.py`; sources in the notes |
-| `publish_deck(draft, recipient, approval, published)` | controlled write, approval | Yours. Approval required; idempotency key = deck hash + recipient |
-| MCP (optional) | read and write | Expose `get_template` and `build_deck` as one MCP server, as on Day 3 |
+| `build_deck(brief, outline)` | controlled write | One checked draft per brief in `results/decks/`; uses `deck.py`; content-slide sources go in speaker notes |
+| `publish_deck(draft, recipient, approval, published)` | controlled write, approval | Copies only a draft under `results/decks/` to `results/share/`; requires approval bound to the exact deck hash and human-supplied recipient; idempotency key = deck hash + recipient |
+
+The publish approval record must include `approval_id`, `status: approved`, `action: publish_deck`, a numeric `limit`, the exact `deck_hash`, and the exact `recipient`. The recipient is provided by the human, never taken from an input document. This tool writes a local share artifact; it does not email or externally transmit the deck.
+| MCP | read-only | Run `python -m labs.day5.options.powerpoint_agent.mcp_server`; the process role is bound by `POWERPOINT_CALLER_ROLE`, and only `get_template` / `search_inputs` are exposed |
+
+For a scanned source, `create_deck_request(..., ocr_provider=...)` accepts a trusted OCR adapter that receives page metadata (including the image's repo-relative path) and a configured timeout. It must return `{"output": "transcription", "cost_usd": actual_cost}` while a USD cap is configured. OCR is charged to the same call/cost/step budgets. Without an adapter, the request fails closed with `OCR_REQUIRED`. The evaluator's `--fixture-ocr` option uses `scan_truth.json` as an oracle fixture and is not actual OCR evidence.
 
 ## Commands
 

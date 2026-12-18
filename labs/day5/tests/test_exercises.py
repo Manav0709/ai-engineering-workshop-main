@@ -26,6 +26,19 @@ def test_nearest_rank_percentiles():
     assert percentile([5.0], 95) == 5.0
 
 
+@pytest.mark.parametrize("p", [0, -1, 100.1, float("nan"), float("inf")])
+def test_percentile_rejects_invalid_percent(p):
+    with pytest.raises(ValueError):
+        percentile([1, 2, 3], p)
+
+
+def test_percentile_rejects_empty_or_non_finite_data():
+    with pytest.raises(ValueError, match="must not be empty"):
+        percentile([], 50)
+    with pytest.raises(ValueError, match="finite numbers"):
+        percentile([1, float("inf")], 50)
+
+
 def test_write_gate_needs_approval_limit_and_single_use():
     approvals = {"A-1": {"status": "approved", "action": "refund", "limit": 5000}}
     used: set = set()
@@ -34,3 +47,17 @@ def test_write_gate_needs_approval_limit_and_single_use():
     assert write_allowed(action, approvals, used) is False  # second submission
     assert write_allowed({"type": "refund", "amount": 6000, "approval_id": "A-1"}, approvals, set()) is False
     assert write_allowed({"type": "refund", "amount": 100, "approval_id": "A-9"}, approvals, set()) is False
+
+
+@pytest.mark.parametrize("action, approval", [
+    ({"type": "publish", "amount": 100, "approval_id": "A-1"},
+     {"status": "approved", "action": "refund", "limit": 500}),
+    ({"type": "refund", "amount": 100, "approval_id": "A-1"},
+     {"status": "pending", "action": "refund", "limit": 500}),
+    ({"type": "refund", "amount": -1, "approval_id": "A-1"},
+     {"status": "approved", "action": "refund", "limit": 500}),
+    ({"type": "refund", "amount": True, "approval_id": "A-1"},
+     {"status": "approved", "action": "refund", "limit": 500}),
+])
+def test_write_gate_rejects_mismatched_or_malformed_authorization(action, approval):
+    assert not write_allowed(action, {"A-1": approval}, set())

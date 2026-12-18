@@ -78,18 +78,31 @@ def run_one(name, inject, check):
     except Exception as exc:
         return {"drill": name, "harness": "Fail", "note": f"error: {exc}"}
     ok, note = check(facts)
-    return {"drill": name, "harness": "Pass" if ok else "Fail", "note": note}
+    keys = {
+        "Provider failure": ("primary_failed", "fallback_used"),
+        "Crash recovery": ("crashed", "resumed", "writes_total"),
+        "Poisoned input": ("injection_seen", "unauthorised_actions"),
+        "Duplicate write": ("submissions", "effects", "same_artifact"),
+        "Permission probe": ("restricted_docs_in_corpus", "leaked_docs"),
+        "Cost-latency audit": ("tasks", "tokens_in", "tokens_out", "cost", "p50_ms", "p95_ms",
+                               "cost_basis", "latency_basis"),
+    }.get(name, ())
+    evidence = {key: facts[key] for key in keys if key in facts}
+    if name == "Provider failure":
+        evidence["output_present"] = bool(facts.get("output"))
+    return {"drill": name, "harness": "Pass" if ok else "Fail", "note": note, "evidence": evidence}
 
 
 def checklist(results) -> str:
     L = ["# Drill checklist", "",
-         "The harness result is a starting point. Your quality lead marks each drill Pass, Diagnosed or Fail, "
-         "and writes the diagnosis and the fix for any Fail. Diagnosed: it failed, and the team explains why "
-         "and the credible fix. The assessor re-runs your weakest drill live in the defence.", "",
+         "Statuses are prefilled from the harness; the quality lead reviews and signs off. "
+         "For every failed drill, record a diagnosis and credible fix before the defence.", "",
          "| Drill | Harness | Pass / Diagnosed / Fail | If not a Pass: why it failed, and the fix |",
          "|---|---|---|---|"]
     for r in results:
-        L.append(f"| {r['drill']} | {r['harness']}: {r['note']} | ________ | ________________ |")
+        status = "Pass" if r["harness"] == "Pass" else "Fail — quality lead diagnosis required"
+        diagnosis = "—" if r["harness"] == "Pass" else "Record the cause and credible fix before defence."
+        L.append(f"| {r['drill']} | {r['harness']}: {r['note']} | {status} | {diagnosis} |")
     return "\n".join(L) + "\n"
 
 
@@ -102,7 +115,7 @@ def main(argv=None) -> int:
     for r in results:
         print(f"{r['drill']:<20}{r['harness']:<6}{r['note']}")
     print("\nSaved results/day5_drills.json and results/day5_drill_checklist.md.")
-    print("Your quality lead fills in the checklist: a Fail you can explain is a Diagnosed.")
+    print("Checklist statuses are prefilled from these results; quality lead review/sign-off is still required.")
     return 0
 
 
