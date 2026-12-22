@@ -49,6 +49,9 @@ For a scanned source, `create_deck_request(..., ocr_provider=...)` accepts a tru
 |---|---|
 | `python tasks.py check-deck ARGS="results/decks/b01-draft.pptx --brief b01"` | Template, limits, grounding and brief check. Exit code 0 means pass |
 | `python tasks.py render-deck ARGS="results/decks/b01-draft.pptx"` | Optional: PDF of the deck through LibreOffice |
+| `python -m labs.day5.options.powerpoint_agent.publish_cli results/decks/b02-draft.pptx --brief b02 --recipient board@example.invalid` | Recheck a draft, request an explicit `PUBLISH` confirmation, and create one idempotent local share copy |
+
+The publish CLI is a local workshop/demo approval prompt. It records a confirmation in-process and binds it to the deck hash and recipient; it is **not** an authenticated enterprise approval service. In production, obtain approval from an authenticated approver and retain it in a durable approval store.
 
 **The citation rule.** Each content slide lists its sources in the speaker notes, one per line: `Source: q3-results p1`. The checker reads them, and every number on the slide must appear in a page the slide cites.
 
